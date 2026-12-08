@@ -212,7 +212,7 @@ var BOOTH_URL = 'https://booth.pm/ja/items/9272700';
   // LPに付いてきたUTMを、そのままBOOTHのリンクにも付ける（計測設計4章：BOOTH側の流入元確認の補助）
   var q = new URLSearchParams();
   ['utm_source','utm_medium','utm_campaign','utm_content'].forEach(function (k) { if (p.get(k)) q.set(k, p.get(k)); });
-  if (q.toString()) { BOOTH_URL += '?' + q.toString(); btn.href = BOOTH_URL; }
+  BOOTH_URL += '?' + (q.toString() || 'utm_source=lp&utm_medium=referral&utm_campaign=starter_202612&utm_content=lp_cta'); btn.href = BOOTH_URL;
   var a = (p.get('utm_content') || 'none').slice(0, 1);
   var appeal = (a === 'a' || a === 'b' || a === 'c') ? a : 'none';
 
