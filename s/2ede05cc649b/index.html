@@ -46,7 +46,8 @@ async function dec(pw){
   if(!/^<!doctype html>/i.test(html)) throw new Error("bad");
   return html;
 }
-function show(html){document.open();document.write(html);document.close();}
+var FB="<div style=\"max-width:720px;margin:32px auto 24px;padding:16px 18px;border-top:1px solid #d6dfef;font-size:15px;line-height:1.7;text-align:center\">使ってみてどうでしたか（1行・匿名）<br><a href=\"https://docs.google.com/forms/d/e/1FAIpQLSceD17Cs25k-ao2snTz4h8w1xf49cYNMpWYopKkjUtHj4BSig/viewform\" target=\"_blank\" rel=\"noopener\" style=\"color:#004bef;font-weight:700\">感想を1行送る</a></div>";
+function show(html){html=/<\/body>/i.test(html)?html.replace(/<\/body>/i,FB+"</body>"):html+FB;document.open();document.write(html);document.close();}
 async function tryOpen(pw,saved){
   try{var h=await dec(pw);try{localStorage.setItem(KEY,pw);}catch(e){}show(h);return true;}
   catch(e){if(saved){try{localStorage.removeItem(KEY);}catch(_){}}return false;}
